@@ -1,17 +1,18 @@
 # Set to 1 if building an empty subscription-only package.
-%define empty_package		1
+%define empty_package		0
 
 #######################################################
 # Only need to update these variables and the changelog
 %define kernel_ver	3.10.0-1160.2.1.el7
 %define kpatch_ver	0.9.2
-%define rpm_ver		0
-%define rpm_rel		0
+%define rpm_ver		1
+%define rpm_rel		1
 
 %if !%{empty_package}
 # Patch sources below. DO NOT REMOVE THIS LINE.
-Source100:		XXX.patch
-#Source101:		YYY.patch
+#
+# https://bugzilla.redhat.com/1881413
+Source100: fs-xfs-fix-boundary-test-in-xfs_attr_shortform_verify.patch
 # End of patch sources. DO NOT REMOVE THIS LINE.
 %endif
 
@@ -144,5 +145,8 @@ It is only a method to subscribe to the kpatch stream for kernel-%{kernel_ver}.
 %endif
 
 %changelog
+* Fri Oct 30 2020 Julien Thierry <jthierry@redhat.com> [1-1.el7]
+- xfs: fix boundary test in xfs_attr_shortform_verify [1881413] {CVE-2020-14385}
+
 * Tue Sep 29 2020 Yannick Cote <ycote@redhat.com> [0-0.el7]
 - An empty patch to subscribe to kpatch stream for kernel-3.10.0-1160.2.1.el7 [1883515]
