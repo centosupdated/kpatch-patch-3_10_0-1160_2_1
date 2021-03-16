@@ -6,13 +6,19 @@
 %define kernel_ver	3.10.0-1160.2.1.el7
 %define kpatch_ver	0.9.2
 %define rpm_ver		1
-%define rpm_rel		1
+%define rpm_rel		3
 
 %if !%{empty_package}
 # Patch sources below. DO NOT REMOVE THIS LINE.
 #
 # https://bugzilla.redhat.com/1881413
 Source100: fs-xfs-fix-boundary-test-in-xfs_attr_shortform_verify.patch
+#
+# https://bugzilla.redhat.com/1908206
+Source101: tty-Fix-pgrp-locking-in-tiocspgrp.patch
+#
+# https://bugzilla.redhat.com/1902568
+Source102: target-scsi-Fix-XCOPY-NAA-identifier-lookup.patch
 # End of patch sources. DO NOT REMOVE THIS LINE.
 %endif
 
@@ -145,6 +151,12 @@ It is only a method to subscribe to the kpatch stream for kernel-%{kernel_ver}.
 %endif
 
 %changelog
+* Tue Feb 02 2021 Artem Savkov <asavkov@redhat.com> [1-3.el7]
+- SCSI target (LIO) write to any block on ILO backstore [1902568] {CVE-2020-28374}
+
+* Thu Jan 21 2021 Julien Thierry <jthierry@redhat.com> [1-2.el7]
+- Fix TTY pgrp locking in tiocspgrp [1908206] {CVE-2020-29661}
+
 * Fri Oct 30 2020 Julien Thierry <jthierry@redhat.com> [1-1.el7]
 - xfs: fix boundary test in xfs_attr_shortform_verify [1881413] {CVE-2020-14385}
 
