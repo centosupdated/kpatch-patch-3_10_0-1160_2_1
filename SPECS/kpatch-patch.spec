@@ -6,7 +6,7 @@
 %define kernel_ver	3.10.0-1160.2.1.el7
 %define kpatch_ver	0.9.2
 %define rpm_ver		1
-%define rpm_rel		3
+%define rpm_rel		5
 
 %if !%{empty_package}
 # Patch sources below. DO NOT REMOVE THIS LINE.
@@ -19,6 +19,10 @@ Source101: tty-Fix-pgrp-locking-in-tiocspgrp.patch
 #
 # https://bugzilla.redhat.com/1902568
 Source102: target-scsi-Fix-XCOPY-NAA-identifier-lookup.patch
+#
+# https://bugzilla.redhat.com/1930840
+# https://bugzilla.redhat.com/1930863
+Source103: scsi-iscsi-kpatch-fixes-for-CVE-2021-27364-and-CVE-2.patch
 # End of patch sources. DO NOT REMOVE THIS LINE.
 %endif
 
@@ -151,6 +155,10 @@ It is only a method to subscribe to the kpatch stream for kernel-%{kernel_ver}.
 %endif
 
 %changelog
+* Fri Mar 26 2021 Joe Lawrence <joe.lawrence@redhat.com> [1-5.el7]
+- kernel: out-of-bounds read in libiscsi module [1930840] {CVE-2021-27364}
+- kernel: heap buffer overflow in the iSCSI subsystem [1930863] {CVE-2021-27365}
+
 * Tue Feb 02 2021 Artem Savkov <asavkov@redhat.com> [1-3.el7]
 - SCSI target (LIO) write to any block on ILO backstore [1902568] {CVE-2020-28374}
 
