@@ -6,7 +6,7 @@
 %define kernel_ver	3.10.0-1160.2.1.el7
 %define kpatch_ver	0.9.2
 %define rpm_ver		1
-%define rpm_rel		6
+%define rpm_rel		7
 
 %if !%{empty_package}
 # Patch sources below. DO NOT REMOVE THIS LINE.
@@ -26,6 +26,12 @@ Source103: scsi-iscsi-kpatch-fixes-for-CVE-2021-27364-and-CVE-2.patch
 #
 # https://bugzilla.redhat.com/1935112
 Source104: CVE-2021-3347.patch
+#
+# https://bugzilla.redhat.com/1962518
+Source105: CVE-2021-33034.patch
+#
+# https://bugzilla.redhat.com/1975256
+Source106: CVE-2021-33909.patch
 # End of patch sources. DO NOT REMOVE THIS LINE.
 %endif
 
@@ -158,6 +164,10 @@ It is only a method to subscribe to the kpatch stream for kernel-%{kernel_ver}.
 %endif
 
 %changelog
+* Fri Jul 09 2021 Joe Lawrence <joe.lawrence@redhat.com> [1-7.el7]
+- kernel: size_t-to-int conversion vulnerability in the filesystem layer [1975256] {CVE-2021-33909}
+- kernel: use-after-free in net/bluetooth/hci_event.c when destroying an hci_chan [1962518] {CVE-2021-33034}
+
 * Fri May 21 2021 Artem Savkov <asavkov@redhat.com> [1-6.el7]
 - Use after free via PI futex state [1935112] {CVE-2021-3347}
 
