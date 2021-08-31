@@ -6,7 +6,7 @@
 %define kernel_ver	3.10.0-1160.2.1.el7
 %define kpatch_ver	0.9.2
 %define rpm_ver		1
-%define rpm_rel		7
+%define rpm_rel		8
 
 %if !%{empty_package}
 # Patch sources below. DO NOT REMOVE THIS LINE.
@@ -32,6 +32,12 @@ Source105: CVE-2021-33034.patch
 #
 # https://bugzilla.redhat.com/1975256
 Source106: CVE-2021-33909.patch
+#
+# https://bugzilla.redhat.com/1971474
+Source107: CVE-2021-32399.patch
+#
+# https://bugzilla.redhat.com/1980516
+Source108: CVE-2021-22555.patch
 # End of patch sources. DO NOT REMOVE THIS LINE.
 %endif
 
@@ -164,6 +170,10 @@ It is only a method to subscribe to the kpatch stream for kernel-%{kernel_ver}.
 %endif
 
 %changelog
+* Mon Aug 16 2021 Joe Lawrence <joe.lawrence@redhat.com> [1-8.el7]
+- kernel: out-of-bounds write in xt_compat_target_from_user() in net/netfilter/x_tables.c [1980516] {CVE-2021-22555}
+- kpatch: kernel: race condition for removal of the HCI controller [1971474] {CVE-2021-32399}
+
 * Fri Jul 09 2021 Joe Lawrence <joe.lawrence@redhat.com> [1-7.el7]
 - kernel: size_t-to-int conversion vulnerability in the filesystem layer [1975256] {CVE-2021-33909}
 - kernel: use-after-free in net/bluetooth/hci_event.c when destroying an hci_chan [1962518] {CVE-2021-33034}
