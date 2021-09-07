@@ -6,7 +6,7 @@
 %define kernel_ver	3.10.0-1160.2.1.el7
 %define kpatch_ver	0.9.2
 %define rpm_ver		1
-%define rpm_rel		8
+%define rpm_rel		9
 
 %if !%{empty_package}
 # Patch sources below. DO NOT REMOVE THIS LINE.
@@ -38,6 +38,9 @@ Source107: CVE-2021-32399.patch
 #
 # https://bugzilla.redhat.com/1980516
 Source108: CVE-2021-22555.patch
+#
+# https://bugzilla.redhat.com/1997195
+Source109: CVE-2021-3715.patch
 # End of patch sources. DO NOT REMOVE THIS LINE.
 %endif
 
@@ -170,6 +173,9 @@ It is only a method to subscribe to the kpatch stream for kernel-%{kernel_ver}.
 %endif
 
 %changelog
+* Tue Aug 31 2021 Joe Lawrence <joe.lawrence@redhat.com> [1-9.el7]
+- kernel: use-after-free in route4_change() in net/sched/cls_route.c [1997195] {CVE-2021-3715}
+
 * Mon Aug 16 2021 Joe Lawrence <joe.lawrence@redhat.com> [1-8.el7]
 - kernel: out-of-bounds write in xt_compat_target_from_user() in net/netfilter/x_tables.c [1980516] {CVE-2021-22555}
 - kpatch: kernel: race condition for removal of the HCI controller [1971474] {CVE-2021-32399}
