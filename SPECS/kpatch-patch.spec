@@ -6,7 +6,7 @@
 %define kernel_ver	3.10.0-1160.2.1.el7
 %define kpatch_ver	0.9.2
 %define rpm_ver		1
-%define rpm_rel		9
+%define rpm_rel		10
 
 %if !%{empty_package}
 # Patch sources below. DO NOT REMOVE THIS LINE.
@@ -41,6 +41,12 @@ Source108: CVE-2021-22555.patch
 #
 # https://bugzilla.redhat.com/1997195
 Source109: CVE-2021-3715.patch
+#
+# https://bugzilla.redhat.com/1975766
+Source110: CVE-2021-22543.patch
+#
+# https://bugzilla.redhat.com/1988221
+Source111: CVE-2021-37576.patch
 # End of patch sources. DO NOT REMOVE THIS LINE.
 %endif
 
@@ -173,6 +179,10 @@ It is only a method to subscribe to the kpatch stream for kernel-%{kernel_ver}.
 %endif
 
 %changelog
+* Wed Sep 29 2021 Joe Lawrence <joe.lawrence@redhat.com> [1-10.el7]
+- kernel: powerpc: KVM guest OS users can cause host OS memory corruption [1988221] {CVE-2021-37576}
+- kernel: Improper handling of VM_IO|VM_PFNMAP vmas in KVM can bypass RO checks [1975766] {CVE-2021-22543}
+
 * Tue Aug 31 2021 Joe Lawrence <joe.lawrence@redhat.com> [1-9.el7]
 - kernel: use-after-free in route4_change() in net/sched/cls_route.c [1997195] {CVE-2021-3715}
 
